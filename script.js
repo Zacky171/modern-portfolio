@@ -16,8 +16,16 @@ document.querySelectorAll('.mobile-nav-link').forEach(link => {
   });
 });
 
+// Close mobile nav when resizing to desktop
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 768) {
+    mobileNav.classList.remove('active');
+    mobileMenuToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+  }
+});
+
 // Active section on scroll
-const sections = ['home', 'about', 'certification', 'journey', 'contact'];
+const sections = ['home', 'about', 'certification', 'education', 'experience', 'organizational', 'awards', 'contact'];
 const navLinks = document.querySelectorAll('.nav-link');
 
 function handleScroll() {
